@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- new `approval` command group to work with timesheet approvals for the user
+  who owns the token:
+  - `approval list` shows your submitted weeks and their status (pending,
+    approved or withdrawn approval)
+  - `approval ready` shows past weeks with time logged that have no pending or
+    approved request, with the total time of each
+  - `approval submit` submits one week for approval (the last complete week by
+    default, or `--week <date>`), asks for confirmation unless `--yes` is set,
+    refuses weeks that have not ended unless `--force` is set, and supports
+    `--dry-run`
+
 ## [v0.64.4] - 2026-09-21
 
 ### Security

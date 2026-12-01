@@ -81,6 +81,15 @@ type Client interface {
 	LogRange(LogRangeParam) ([]dto.TimeEntry, error)
 	UpdateTimeEntry(UpdateTimeEntryParam) (dto.TimeEntryImpl, error)
 	Out(OutParam) error
+
+	// GetApprovalRequests lists the approval requests of a workspace that
+	// the token can see (it may include other users' requests)
+	GetApprovalRequests(GetApprovalRequestsParam) (
+		[]dto.ApprovalRequestDetails, error)
+	// SubmitApprovalRequest submits a period of the token owner's timesheet
+	// for approval
+	SubmitApprovalRequest(SubmitApprovalRequestParam) (
+		dto.ApprovalRequest, error)
 }
 
 type client struct {

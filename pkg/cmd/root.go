@@ -1,6 +1,7 @@
 package cmd
 
 import (
+	"github.com/lucassabreu/clockify-cli/pkg/cmd/approval"
 	"github.com/lucassabreu/clockify-cli/pkg/cmd/client"
 	"github.com/lucassabreu/clockify-cli/pkg/cmd/completion"
 	"github.com/lucassabreu/clockify-cli/pkg/cmd/config"
@@ -76,6 +77,8 @@ func NewCmdRoot(f cmdutil.Factory) *cobra.Command {
 	cmd.AddCommand(tag.NewCmdTag(f))
 
 	cmd.AddCommand(timeentry.NewCmdTimeEntry(f)...)
+
+	cmd.AddCommand(approval.NewCmdApproval(f))
 
 	cmd.AddCommand(completion.NewCmdCompletion())
 

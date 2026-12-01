@@ -508,6 +508,68 @@ func (_c *MockClient_DeleteTimeEntry_Call) RunAndReturn(run func(deleteTimeEntry
 	return _c
 }
 
+// GetApprovalRequests provides a mock function for the type MockClient
+func (_mock *MockClient) GetApprovalRequests(getApprovalRequestsParam api.GetApprovalRequestsParam) ([]dto.ApprovalRequestDetails, error) {
+	ret := _mock.Called(getApprovalRequestsParam)
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetApprovalRequests")
+	}
+
+	var r0 []dto.ApprovalRequestDetails
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(api.GetApprovalRequestsParam) ([]dto.ApprovalRequestDetails, error)); ok {
+		return returnFunc(getApprovalRequestsParam)
+	}
+	if returnFunc, ok := ret.Get(0).(func(api.GetApprovalRequestsParam) []dto.ApprovalRequestDetails); ok {
+		r0 = returnFunc(getApprovalRequestsParam)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]dto.ApprovalRequestDetails)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(api.GetApprovalRequestsParam) error); ok {
+		r1 = returnFunc(getApprovalRequestsParam)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockClient_GetApprovalRequests_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetApprovalRequests'
+type MockClient_GetApprovalRequests_Call struct {
+	*mock.Call
+}
+
+// GetApprovalRequests is a helper method to define mock.On call
+//   - getApprovalRequestsParam api.GetApprovalRequestsParam
+func (_e *MockClient_Expecter) GetApprovalRequests(getApprovalRequestsParam any) *MockClient_GetApprovalRequests_Call {
+	return &MockClient_GetApprovalRequests_Call{Call: _e.mock.On("GetApprovalRequests", getApprovalRequestsParam)}
+}
+
+func (_c *MockClient_GetApprovalRequests_Call) Run(run func(getApprovalRequestsParam api.GetApprovalRequestsParam)) *MockClient_GetApprovalRequests_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 api.GetApprovalRequestsParam
+		if args[0] != nil {
+			arg0 = args[0].(api.GetApprovalRequestsParam)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockClient_GetApprovalRequests_Call) Return(approvalRequestDetailss []dto.ApprovalRequestDetails, err error) *MockClient_GetApprovalRequests_Call {
+	_c.Call.Return(approvalRequestDetailss, err)
+	return _c
+}
+
+func (_c *MockClient_GetApprovalRequests_Call) RunAndReturn(run func(getApprovalRequestsParam api.GetApprovalRequestsParam) ([]dto.ApprovalRequestDetails, error)) *MockClient_GetApprovalRequests_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // GetClients provides a mock function for the type MockClient
 func (_mock *MockClient) GetClients(getClientsParam api.GetClientsParam) ([]dto.Client, error) {
 	ret := _mock.Called(getClientsParam)
@@ -1824,6 +1886,66 @@ func (_c *MockClient_SetInfoLogger_Call) Return(client api.Client) *MockClient_S
 }
 
 func (_c *MockClient_SetInfoLogger_Call) RunAndReturn(run func(logger api.Logger) api.Client) *MockClient_SetInfoLogger_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SubmitApprovalRequest provides a mock function for the type MockClient
+func (_mock *MockClient) SubmitApprovalRequest(submitApprovalRequestParam api.SubmitApprovalRequestParam) (dto.ApprovalRequest, error) {
+	ret := _mock.Called(submitApprovalRequestParam)
+
+	if len(ret) == 0 {
+		panic("no return value specified for SubmitApprovalRequest")
+	}
+
+	var r0 dto.ApprovalRequest
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(api.SubmitApprovalRequestParam) (dto.ApprovalRequest, error)); ok {
+		return returnFunc(submitApprovalRequestParam)
+	}
+	if returnFunc, ok := ret.Get(0).(func(api.SubmitApprovalRequestParam) dto.ApprovalRequest); ok {
+		r0 = returnFunc(submitApprovalRequestParam)
+	} else {
+		r0 = ret.Get(0).(dto.ApprovalRequest)
+	}
+	if returnFunc, ok := ret.Get(1).(func(api.SubmitApprovalRequestParam) error); ok {
+		r1 = returnFunc(submitApprovalRequestParam)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockClient_SubmitApprovalRequest_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SubmitApprovalRequest'
+type MockClient_SubmitApprovalRequest_Call struct {
+	*mock.Call
+}
+
+// SubmitApprovalRequest is a helper method to define mock.On call
+//   - submitApprovalRequestParam api.SubmitApprovalRequestParam
+func (_e *MockClient_Expecter) SubmitApprovalRequest(submitApprovalRequestParam any) *MockClient_SubmitApprovalRequest_Call {
+	return &MockClient_SubmitApprovalRequest_Call{Call: _e.mock.On("SubmitApprovalRequest", submitApprovalRequestParam)}
+}
+
+func (_c *MockClient_SubmitApprovalRequest_Call) Run(run func(submitApprovalRequestParam api.SubmitApprovalRequestParam)) *MockClient_SubmitApprovalRequest_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 api.SubmitApprovalRequestParam
+		if args[0] != nil {
+			arg0 = args[0].(api.SubmitApprovalRequestParam)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockClient_SubmitApprovalRequest_Call) Return(approvalRequest dto.ApprovalRequest, err error) *MockClient_SubmitApprovalRequest_Call {
+	_c.Call.Return(approvalRequest, err)
+	return _c
+}
+
+func (_c *MockClient_SubmitApprovalRequest_Call) RunAndReturn(run func(submitApprovalRequestParam api.SubmitApprovalRequestParam) (dto.ApprovalRequest, error)) *MockClient_SubmitApprovalRequest_Call {
 	_c.Call.Return(run)
 	return _c
 }

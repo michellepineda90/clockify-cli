@@ -422,6 +422,7 @@ type TimeEntryImpl struct {
 	TagIDs       []string     `json:"tagIds"`
 	TaskID       string       `json:"taskId"`
 	TimeInterval TimeInterval `json:"timeInterval"`
+	Type         string       `json:"type,omitempty"`
 	UserID       string       `json:"userId"`
 	WorkspaceID  string       `json:"workspaceId"`
 }
